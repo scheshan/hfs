@@ -1,4 +1,4 @@
-use crate::Cli;
+use crate::{handler, Cli};
 use crate::Result;
 use std::env;
 use std::path::PathBuf;
@@ -29,6 +29,7 @@ pub async fn run(cli: Cli) -> Result<()> {
     info!("Server listening on {}", addr);
 
     let router = Router::default()
+        .route("/favicon.ico", get(handler::favicon))
         .route("/", get(|| async { "Hello, world!" }));
     axum::serve(listener, router).with_graceful_shutdown(shutdown_signal()).await?;
 

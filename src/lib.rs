@@ -1,4 +1,5 @@
 mod server;
+mod handler;
 
 use std::path::PathBuf;
 use clap::Parser;
