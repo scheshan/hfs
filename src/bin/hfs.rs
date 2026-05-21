@@ -1,3 +1,4 @@
-fn main() {
-    hfs::run().unwrap()
+#[tokio::main]
+async fn main() {
+    hfs::run().await.unwrap()
 }
